@@ -1,7 +1,7 @@
 [gd_resource type="Theme" format=3 uid="uid://bkc76s4gpp0nu"]
 
 [ext_resource type="Texture2D" uid="uid://1x3spunl056a" path="res://Assets/Textures/toggle_on.svg" id="1_ejgke"]
-[ext_resource type="Texture2D" uid="uid://v8gj1kd5ixqx" path="res://Assets/Textures/toggle_off.svg" id="2_6xuei"]
+[ext_resource type="Texture2D" uid="uid://b8g6637t7qbwb" path="res://Assets/Textures/toggle_off.svg" id="2_6xuei"]
 
 [sub_resource type="FontVariation" id="FontVariation_qy5j8"]
 

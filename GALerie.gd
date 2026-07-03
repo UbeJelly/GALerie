@@ -38,6 +38,7 @@ var headers := [
 	"Accept: image/avif,image/webp,image/png,image/svg+xml,image/*;q=0.8,*/*;q=0.5",
 	"Authorization: Bearer %s"
 ]
+var default_git := "cat-milk"
 
 @export_category("Debug")
 @export var load_nodes := true		## Load buttons and thumbnails at Editor load.
@@ -236,10 +237,17 @@ func _init_settings() -> void:
 #region Initialize
 
 func _set_auth(auth_file: String) -> void:
-	var data: String = FileAccess.get_file_as_string(_AUTH_PATH % auth_file)
-	var auth: Dictionary = JSON.parse_string(data)
-	git_url = git_url % auth["owner"]
-	headers[1] = headers[1] % auth["token"]
+	if auth_file == "":
+		git_url = git_url % default_git
+		if headers.size() > 1:
+			headers.remove_at(headers.size()-1)
+	else:
+		var data: String = FileAccess.get_file_as_string(_AUTH_PATH % auth_file)
+		var auth: Dictionary = JSON.parse_string(data)
+		git_url = git_url % auth["owner"]
+		if headers.size() < 2:
+			headers.push_back("Authorization: Bearer %s")
+		headers[1] = headers[1] % auth["token"]
 
 
 func _get_auth() -> String:
@@ -250,7 +258,7 @@ func _get_auth() -> String:
 			if file.get_extension().to_lower() == "json":
 				JSON_file_name = file
 	else:
-		print("An error occurred when trying to access the path.")
+		print("_get_auth(): An error occurred when trying to access the path.\n")
 	return JSON_file_name
 
 
