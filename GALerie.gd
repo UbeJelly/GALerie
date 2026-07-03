@@ -1,5 +1,5 @@
 @tool class_name GALerieClient extends HTTPRequest
-## GALerie v0.20.1 - Gals and Programming Books Gallery
+## GALerie v0.20.2 - Gals and Programming Books Gallery
 ##
 ## Fetches images of anime girls with programming books from [url]https://github.com/cat-milk/Anime-Girls-Holding-Programming-Books[/url] thru Github REST API.
 
@@ -41,7 +41,7 @@ var default_git := "cat-milk"
 
 @export_category("Debug")
 @export var load_nodes := true		## Load buttons and thumbnails at Editor load.
-@export var source_ver := "v0.20.1"	## Current source version.
+@export var source_ver := "v0.20.2"	## Current source version.
 
 @export_category("Terminal")
 @export var print_data := false		## Show or hide the requested data.
@@ -240,6 +240,10 @@ func _set_auth(auth_file: String) -> void:
 		git_url = git_url % default_git
 		if headers.size() > 1:
 			headers.remove_at(headers.size()-1)
+		if push_log_output == true:
+			format_output_prints(
+				"[color={color}][b]❌[/b] _set_auth() failed.[/color] No authentication file found. Reverting to fallback repository to request data.\n",
+				{ "color": "red" }, { "color": "crimson" })
 	else:
 		var data: String = FileAccess.get_file_as_string(login_path+"/"+auth_file)
 		var auth: Dictionary = JSON.parse_string(data)
@@ -247,6 +251,10 @@ func _set_auth(auth_file: String) -> void:
 		if headers.size() < 2:
 			headers.push_back("Authorization: Bearer %s")
 		headers[1] = headers[1] % auth["token"]
+		if push_log_output == true:
+			format_output_prints(
+				"[color={color}][b]✓[/b] _set_auth() run successfully.[/color] Using authentication owner and API key for requests at user's fork repository.\n",
+				{ "color": "green" }, { "color": "forest_green" })
 
 
 func _get_auth() -> String:
@@ -256,8 +264,15 @@ func _get_auth() -> String:
 		for file in dir.get_files():
 			if file.get_extension().to_lower() == "json":
 				JSON_file_name = file
+				if push_log_output == true:
+					format_output_prints(
+						"[color={color}][b]✓[/b] _get_auth() run successfully.[/color] Authentication owner and API key found.\n",
+						{ "color": "green" }, { "color": "forest_green" })
 	else:
-		print("_get_auth(): An error occurred when trying to access the path.\n")
+		if push_log_output == true:
+			format_output_prints(
+				"[color={color}][b]❌[/b] _get_auth() failed.[/color] An error occurred when trying to access the path. Error: %s\n" % DirAccess.get_open_error(),
+				{ "color": "red" }, { "color": "crimson" })
 	return JSON_file_name
 
 
@@ -282,6 +297,7 @@ func _ready() -> void:
 	_set_auth(_get_auth())
 	_init_directory(files_path)
 	_init_directory(anime_path)
+	_init_directory(login_path)
 
 	_init_settings()
 
