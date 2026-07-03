@@ -1,5 +1,5 @@
 @tool class_name GALerieClient extends HTTPRequest
-## GALerie v0.19.7 - Gals and Programming Books Gallery
+## GALerie v0.20.1 - Gals and Programming Books Gallery
 ##
 ## Fetches images of anime girls with programming books from [url]https://github.com/cat-milk/Anime-Girls-Holding-Programming-Books[/url] thru Github REST API.
 
@@ -30,9 +30,8 @@ var anime_path: String = files_path+"/Anime_Girls"		## The download directory
 var config_sav: String = files_path+"/settings.json"	## The settings save file
 var cache_path: String = OS.get_user_data_dir()+"/cache"## %AppData%/Roaming/GALerie/cache
 var saves_path: String = cache_path+"/caches.json"		## Cache data save file
+var login_path: String = files_path+"/login"			## Path of auth.json
 
-## Path of auth.json which contains data of repo owner and API token
-var _AUTH_PATH: String = ProjectSettings.globalize_path("res://.env/%s")
 var git_url := "https://api.github.com/repos/%s/Anime-Girls-Holding-Programming-Books/git"
 var headers := [
 	"Accept: image/avif,image/webp,image/png,image/svg+xml,image/*;q=0.8,*/*;q=0.5",
@@ -42,7 +41,7 @@ var default_git := "cat-milk"
 
 @export_category("Debug")
 @export var load_nodes := true		## Load buttons and thumbnails at Editor load.
-@export var source_ver := "v0.19.7"	## Current source version.
+@export var source_ver := "v0.20.1"	## Current source version.
 
 @export_category("Terminal")
 @export var print_data := false		## Show or hide the requested data.
@@ -242,7 +241,7 @@ func _set_auth(auth_file: String) -> void:
 		if headers.size() > 1:
 			headers.remove_at(headers.size()-1)
 	else:
-		var data: String = FileAccess.get_file_as_string(_AUTH_PATH % auth_file)
+		var data: String = FileAccess.get_file_as_string(login_path+"/"+auth_file)
 		var auth: Dictionary = JSON.parse_string(data)
 		git_url = git_url % auth["owner"]
 		if headers.size() < 2:
@@ -252,7 +251,7 @@ func _set_auth(auth_file: String) -> void:
 
 func _get_auth() -> String:
 	var JSON_file_name := ""
-	var dir = DirAccess.open(_AUTH_PATH % "")
+	var dir = DirAccess.open(login_path)
 	if dir:
 		for file in dir.get_files():
 			if file.get_extension().to_lower() == "json":
