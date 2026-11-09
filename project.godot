@@ -12,7 +12,7 @@ config_version=5
 
 config/name="GALerie"
 config/description="GALerie browses images of anime girls with programming books."
-config/tags=PackedStringArray("priority", "wip")
+config/tags=PackedStringArray("completed", "done", "priority")
 run/main_scene="uid://2bmeoh87qyc4"
 config/use_custom_user_dir=true
 config/custom_user_dir_name="GALerie"

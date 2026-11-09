@@ -1,5 +1,5 @@
 @tool class_name GALerieClient extends HTTPRequest
-## GALerie v0.20.2 - Gals and Programming Books Gallery
+## GALerie v0.20.9 - Gals and Programming Books Gallery
 ##
 ## Fetches images of anime girls with programming books from [url]https://github.com/cat-milk/Anime-Girls-Holding-Programming-Books[/url] thru Github REST API.
 
@@ -41,7 +41,7 @@ var default_git := "cat-milk"
 
 @export_category("Debug")
 @export var load_nodes := true		## Load buttons and thumbnails at Editor load.
-@export var source_ver := "v0.20.2"	## Current source version.
+@export var source_ver := "v0.20.9"	## Current source version.
 
 @export_category("Terminal")
 @export var print_data := false		## Show or hide the requested data.
@@ -105,7 +105,7 @@ func load_settings(save_file: String) -> Dictionary:
 
 ## Pushes terminal outputs on Logs section.
 func push_logs(text: String) -> void:
-	if not Engine.is_editor_hint():
+	if not Engine.is_editor_hint() or not OS.is_debug_build():
 		logs_text.text += text+"\n"
 
 
@@ -130,7 +130,7 @@ func set_author_pfp(animated: bool) -> void:
 
 
 func set_status_bar(download_path: String, caching_path: String) -> void:
-	if not Engine.is_editor_hint():
+	if not Engine.is_editor_hint() or not OS.is_debug_build():
 		var download_dir = DirAccess.open(download_path)
 		var download_dir_count: int = download_dir.get_files().size()
 		var download_file_size: int = 0
@@ -156,11 +156,11 @@ func set_status_bar(download_path: String, caching_path: String) -> void:
 
 func sync_version_texts() -> void:
 	# Automate sync of version texts upon Source Ver update in Editor nodes.
-	if Engine.is_editor_hint():
-		var inspector = EditorInterface.get_inspector()
-		inspector.property_edited.connect(
-			func(property: String) -> void: if property == "source_ver":
-				set_version(inspector.get_edited_object().source_ver))
+	var editor_interface = Engine.get_singleton("EditorInterface")
+	var inspector = editor_interface.get_inspector()
+	inspector.property_edited.connect(
+		func(property: String) -> void: if property == "source_ver":
+			set_version(inspector.get_edited_object().source_ver))
 
 
 func set_version(text: String) -> void:
@@ -174,7 +174,7 @@ func _init_settings() -> void:
 
 	logs_text.custom_effects = []
 
-	if not Engine.is_editor_hint():
+	if not Engine.is_editor_hint() or not OS.is_debug_build():
 		logs_text.install_effect(bounce_fx)
 		logs_text.install_effect(roll_fx)
 
@@ -228,7 +228,8 @@ func _init_settings() -> void:
 
 	set_author_pfp(allow_animation)
 	set_status_bar(anime_path, cache_path)
-	sync_version_texts()
+	if Engine.is_editor_hint():
+		sync_version_texts()
 	set_version(source_ver)
 
 #endregion
@@ -297,6 +298,7 @@ func _ready() -> void:
 	_set_auth(_get_auth())
 	_init_directory(files_path)
 	_init_directory(anime_path)
+	_init_directory(cache_path)
 	_init_directory(login_path)
 
 	_init_settings()
@@ -556,7 +558,7 @@ func set_thumbnail_texture(index: int) -> void:
 		thumbnail.name = image_name.get_file()
 		thumbnail.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 
-		thumbnail_info = load("res://ThumbnailInfo.tscn").instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
+		thumbnail_info = load("res://ThumbnailInfo.tscn").instantiate()
 		thumbnail_info.custom_minimum_size = Vector2((catalog.size.x/3)-10, 60)
 		thumbnail_info.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
 		thumbnail_info.position.y = thumbnail.custom_minimum_size.y
@@ -845,7 +847,7 @@ func _on_meta_clicked(meta: Variant) -> void:
 
 
 func _on_tab_hovered(tab: int, source: TabContainer) -> void:
-	if not Engine.is_editor_hint():
+	if not Engine.is_editor_hint() or not OS.is_debug_build():
 		is_hovered_meta = true
 		tooltip.size = Vector2.ZERO
 		tooltip.show()
@@ -861,7 +863,7 @@ func _on_tab_hovered(tab: int, source: TabContainer) -> void:
 
 
 func _on_tab_unhovered() -> void:
-	if not Engine.is_editor_hint():
+	if not Engine.is_editor_hint() or not OS.is_debug_build():
 		is_hovered_meta = false
 		if allow_animation == true:
 			var tween: Tween = create_tween()

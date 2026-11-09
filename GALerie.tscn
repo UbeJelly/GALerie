@@ -41,6 +41,7 @@ border_color = Color(0.7490196, 0.7490196, 0.7490196, 1)
 [node name="GALerie" type="HTTPRequest" unique_id=1501397109]
 use_threads = true
 script = ExtResource("1_l1wfd")
+source_ver = "v0.20.9"
 
 [node name="GUI" type="Panel" parent="." unique_id=329452866]
 anchors_preset = 15
@@ -490,7 +491,7 @@ layout_mode = 2
 size_flags_horizontal = 4
 theme_override_styles/normal = ExtResource("3_vvdw2")
 bbcode_enabled = true
-text = "GALerie v0.20.2 by [color=purple][url underline=hover tooltip='Visit Github profile' href=https://github.com/UbeJelly]@UbeJelly[/url][/color]"
+text = "GALerie v0.20.9 by [color=purple][url underline=hover tooltip='Visit Github profile' href=https://github.com/UbeJelly]@UbeJelly[/url][/color]"
 fit_content = true
 scroll_active = false
 autowrap_mode = 0
@@ -667,7 +668,7 @@ layout_mode = 2
 focus_mode = 2
 theme_override_styles/normal = ExtResource("3_vvdw2")
 bbcode_enabled = true
-text = "[color=purple][url underline=hover tooltip='Visit Github repo' href=https://github.com/UbeJelly/GALerie]v0.20.2[/url][/color]"
+text = "[color=purple][url underline=hover tooltip='Visit Github repo' href=https://github.com/UbeJelly/GALerie]v0.20.9[/url][/color]"
 fit_content = true
 scroll_active = false
 autowrap_mode = 0
