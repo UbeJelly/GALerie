@@ -1,5 +1,5 @@
 @tool class_name GALerieClient extends HTTPRequest
-## GALerie v0.20.9 - Gals and Programming Books Gallery
+## GALerie v0.20.11 - Gals and Programming Books Gallery
 ##
 ## Fetches images of anime girls with programming books from [url]https://github.com/cat-milk/Anime-Girls-Holding-Programming-Books[/url] thru Github REST API.
 
@@ -41,7 +41,7 @@ var default_git := "cat-milk"
 
 @export_category("Debug")
 @export var load_nodes := true		## Load buttons and thumbnails at Editor load.
-@export var source_ver := "v0.20.9"	## Current source version.
+@export var source_ver := "v0.20.11"	## Current source version.
 
 @export_category("Terminal")
 @export var print_data := false		## Show or hide the requested data.
@@ -203,28 +203,23 @@ func _init_settings() -> void:
 	save_settings(settings_values)
 	settings_values = load_settings(config_sav)
 
+	allow_animation = settings_values["allow_animation"]
+	allow_animation_toggle.shortcut_feedback = settings_values["allow_animation"]
+	allow_animation_toggle.shortcut_in_tooltip = settings_values["allow_animation"]
+	allow_animation_toggle.button_pressed = settings_values["allow_animation"]
+	bounce_fx._set("animated", settings_values["allow_animation"])
+	roll_fx._set("animated", settings_values["allow_animation"])
+
 	if settings_values["allow_animation"] == true:
-		allow_animation = settings_values["allow_animation"]
 		allow_animation_toggle.button_mask = 1
-		allow_animation_toggle.shortcut_feedback = true
-		allow_animation_toggle.shortcut_in_tooltip = true
 		allow_animation_toggle.focus_mode = Control.FOCUS_ALL
 		allow_animation_toggle.mouse_filter = Control.MOUSE_FILTER_STOP
 		allow_animation_toggle.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-		allow_animation_toggle.button_pressed = true
-		bounce_fx._set("animated", true)
-		roll_fx._set("animated", true)
 	else:
-		allow_animation = false
 		allow_animation_toggle.button_mask = 0
-		allow_animation_toggle.shortcut_feedback = false
-		allow_animation_toggle.shortcut_in_tooltip = false
 		allow_animation_toggle.focus_mode = Control.FOCUS_NONE
 		allow_animation_toggle.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		allow_animation_toggle.mouse_default_cursor_shape = Control.CURSOR_ARROW
-		allow_animation_toggle.button_pressed = false
-		bounce_fx._set("animated", false)
-		roll_fx._set("animated", false)
 
 	set_author_pfp(allow_animation)
 	set_status_bar(anime_path, cache_path)
@@ -835,6 +830,8 @@ func _on_meta_hover_exited(_meta: Variant) -> void:
 		var tween: Tween = create_tween()
 		tween.tween_property(tooltip, "scale", Vector2.ZERO, 0.15).set_trans(Tween.TRANS_BOUNCE)
 		await tween.loop_finished
+	else:
+		tooltip.scale = Vector2.ZERO
 	tooltip.hide()
 	tooltip.text = ""
 	tooltip.size = Vector2.ZERO
@@ -869,6 +866,8 @@ func _on_tab_unhovered() -> void:
 			var tween: Tween = create_tween()
 			tween.tween_property(tooltip, "scale", Vector2.ZERO, 0.15).set_trans(Tween.TRANS_BOUNCE)
 			await tween.finished
+		else:
+			tooltip.scale = Vector2.ZERO
 		tooltip.hide()
 		tooltip.text = ""
 		tooltip.size = Vector2.ZERO
